@@ -50,6 +50,24 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .glass{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line)}
 .icon-btn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center}
 .icon-btn svg{width:20px;height:20px}
+.tl{display:flex;gap:8px;align-items:center;min-width:0}
+.top .timer{margin-inline-start:auto}
+.top{justify-content:flex-start}
+.micbtn{display:flex;align-items:center;gap:6px;height:42px;padding:0 12px 0 10px;border-radius:999px;font-size:13px;font-weight:500;max-width:min(150px,34vw)}
+.micbtn svg{width:18px;height:18px;flex:none}
+.micbtn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.micbtn.ext{border-color:rgba(91,227,138,.55)}
+.micbtn.ext svg{color:#5be38a}
+.miclist{display:flex;flex-direction:column;gap:8px}
+.miclist button{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:16px;background:#1c1d24;border:1.5px solid transparent;text-align:right}
+.miclist button.on{border-color:var(--amber);background:#211f1a}
+.miclist svg{width:22px;height:22px;flex:none;color:var(--amber)}
+.miclist .t{flex:1;min-width:0}
+.miclist b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.miclist small{color:var(--mute);font-size:12.5px}
+.meter{height:10px;border-radius:10px;background:#0e0f14;overflow:hidden;margin:6px 0 2px}
+.meter b{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,#5be38a 0 60%,var(--amber) 60% 85%,var(--rec) 85%);background-size:var(--mw,300px) 100%;transition:width .06s}
+.note{color:var(--mute);font-size:12.5px;line-height:1.7;margin:12px 2px 0}
 .timer{font-family:var(--font-display);font-variant-numeric:tabular-nums;font-size:15px;letter-spacing:.06em;padding:8px 14px;border-radius:999px;display:flex;align-items:center;gap:8px;direction:ltr}
 .timer .dot{width:8px;height:8px;border-radius:50%;background:var(--mute)}
 .rec .timer .dot{background:var(--rec);animation:blink 1s steps(2) infinite}
@@ -191,9 +209,12 @@ input[type=range]{width:100%;accent-color:var(--amber);height:28px}
   <div class="vignette"></div>
 
   <div class="top">
-    <button class="icon-btn glass hide-rec" id="setBtn" aria-label="الإعدادات">
+    <div class="tl hide-rec">
+    <button class="icon-btn glass" id="setBtn" aria-label="الإعدادات">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
     </button>
+    <button class="micbtn glass" id="micBtn" aria-label="اختيار المايك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="micName" dir="auto">مايك الآيفون</span></button>
+    </div>
     <div class="timer glass"><span class="dot"></span><span id="time">00:00</span></div>
     <button class="icon-btn glass hide-rec" id="flipBtn" aria-label="تبديل الكاميرا">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-3l-2-3H9L7 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1z"/><path d="M9 13a3 3 0 0 1 5-2.2M15 13a3 3 0 0 1-5 2.2"/><path d="M14 9v2h-2M10 17v-2h2"/></svg>
@@ -268,6 +289,17 @@ input[type=range]{width:100%;accent-color:var(--amber);height:28px}
     </div>
   </section>
 
+  <section class="sheet" id="micSheet" aria-label="المايك">
+    <div class="grab"></div>
+    <h2>المايك <button id="micDone">تم</button></h2>
+    <div class="scroll">
+      <div class="set" style="border:0;padding-top:0"><div class="hd"><span>مستوى الصوت الآن</span><span id="micNow" style="color:var(--mute);font-size:13px"></span></div><div class="meter" id="meterBox"><b id="meter"></b></div><small>تكلّم لتجرّب. الأفضل أن يبقى المؤشر في الأخضر ولا يصل للأحمر.</small></div>
+      <div class="miclist" id="micList"></div>
+      <label class="toggle" style="margin-top:8px">تنقية الصوت من الضجيج <input type="checkbox" class="sw" id="nsT"></label>
+      <p class="note">• «تلقائي» يختار المايك الخارجي فور توصيله، ويرجع لمايك الآيفون إذا فصلته.<br>• المايكات الاحترافية (DJI، Rode، Hollyland…) اطفئ معها «تنقية الصوت» للحصول على صوت أنقى وأقوى.<br>• سماعات البلوتوث مثل AirPods تسجّل بجودة أقل من المايك السلكي، وهذا من نظام الآيفون نفسه.</p>
+    </div>
+  </section>
+
   <section class="sheet" id="settings" aria-label="الإعدادات">
     <div class="grab"></div>
     <h2>الإعدادات <button id="setDone">تم</button></h2>
@@ -331,7 +363,7 @@ const SAMPLE=`السلام عليكم، أهلاً بكم.
 
 بالتوفيق!`;
 
-const DEF={fs:30,sp:4,pw:100,po:55,cd:3,q:1080,autoS:true,flipT:false,mirror:true,grid:false,ph:34,facing:'user',mode:'voice',sens:6,lang:'ar-SA',filter:'soft',b:{smooth:45,white:25,bright:5,warm:5}};
+const DEF={fs:30,sp:4,pw:100,po:55,cd:3,q:1080,autoS:true,flipT:false,mirror:true,grid:false,ph:34,facing:'user',mode:'voice',sens:6,lang:'ar-SA',filter:'soft',micId:'auto',ns:true,b:{smooth:45,white:25,bright:5,warm:5}};
 let S=Object.assign({},DEF,store.get('settings',{}));
 if(S.q>1080)S.q=1080;
 let script=store.get('script',SAMPLE),title=store.get('title','');
@@ -467,15 +499,16 @@ function apply(){pt.style.transform=`translateY(${-y}px)`+(S.flipT?' scaleX(-1)'
 function pxPerSec(){return S.sp*9*(S.fs/30)}
 
 /* ---- voice level ---- */
-let actx=null,analyser=null,abuf=null,level=0,lastVoice=0;
+let actx=null,analyser=null,abuf=null,level=0,lastVoice=0,asrc=null;
 function initAudio(){
   try{
+    if(asrc){try{asrc.disconnect()}catch(e){}asrc=null}
     if(!stream||!stream.getAudioTracks().length)return;
     actx=actx||new (window.AudioContext||window.webkitAudioContext)();
     actx.resume&&actx.resume();
-    const src=actx.createMediaStreamSource(stream);
+    asrc=actx.createMediaStreamSource(new MediaStream(stream.getAudioTracks()));
     analyser=actx.createAnalyser();analyser.fftSize=1024;abuf=new Float32Array(analyser.fftSize);
-    src.connect(analyser);
+    asrc.connect(analyser);
   }catch(e){console.warn('audio',e)}
 }
 function readLevel(){
@@ -530,6 +563,9 @@ function tick(t){
   const dt=Math.min(.1,(t-last)/1000||0);last=t;
   drawFrame();
   const micBox=$('#mic');
+  if(analyser&&openSheet&&openSheet.id==='micSheet'){
+    const lv=readLevel();$('#meter').style.width=Math.min(100,Math.sqrt(lv)*260)+'%';
+  }
   if(S.mode!=='manual'&&analyser){
     level=readLevel();
     const lv=Math.min(1,level/(threshold()*3));
@@ -675,7 +711,8 @@ async function startCam(){
   stream=null;
   const h=S.q,w=Math.round(h*16/9);
   const tries=[
-    {video:{facingMode:S.facing,width:{ideal:w},height:{ideal:h},frameRate:{ideal:30}},audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}},
+    {video:{facingMode:S.facing,width:{ideal:w},height:{ideal:h},frameRate:{ideal:30}},audio:audioC()},
+    {video:{facingMode:S.facing},audio:audioC()},
     {video:{facingMode:S.facing},audio:true},
     {video:true,audio:true},
   ];
@@ -683,9 +720,102 @@ async function startCam(){
   for(const c of tries){try{stream=await navigator.mediaDevices.getUserMedia(c);break}catch(e){err=e}}
   if(!stream)throw err;
   cam.srcObject=stream;await cam.play().catch(()=>{});
-  initAudio();
+  watchTrack();initAudio();
   applySettings();
+  await listMics();
+  // first launch in auto: if an external mic is already plugged in, move to it
+  if(S.micId==='auto'){const ext=pickExternal();const curId=stream.getAudioTracks()[0]?.getSettings?.().deviceId;if(ext&&ext.deviceId!==curId)await switchMic(true)}
+  updateMicUI();
 }
+
+/* =========================================================
+   MICROPHONES (built-in / Bluetooth / wired)
+   ========================================================= */
+let mics=[],activeMicId='';
+function audioC(id){
+  const c={echoCancellation:S.ns,noiseSuppression:S.ns,autoGainControl:S.ns,channelCount:{ideal:1},sampleRate:{ideal:48000}};
+  const want=id!==undefined?id:resolveMic();
+  if(want)c.deviceId={exact:want};
+  return c;
+}
+function micKind(l){
+  l=(l||'').toLowerCase();
+  if(/bluetooth|airpods|beats|buds|hands-?free|hfp|headset \(|bt /.test(l))return 'bt';
+  if(/iphone|ipad|built-?in|internal|default|ميكروفون الآيفون|front|back|bottom|^microphone$/.test(l))return 'in';
+  if(/usb|wired|headphone|headset|lightning|external|dji|rode|shure|boya|hollyland|saramonic|lav|mic|سماعة/.test(l))return 'wire';
+  return 'wire';
+}
+const KIND={in:'مايك الآيفون',bt:'بلوتوث',wire:'سلكي / خارجي'};
+function micTitle(d){if(!d)return 'مايك الآيفون';const l=d.label||'';if(!l)return 'مايك';if(micKind(l)==='in')return 'مايك الآيفون';return l.replace(/\s*\(.*?\)\s*/g,' ').trim()}
+async function listMics(){
+  try{const all=await navigator.mediaDevices.enumerateDevices();mics=all.filter(d=>d.kind==='audioinput'&&d.deviceId!=='communications');
+    // drop the generic "default" duplicate when real entries exist
+    if(mics.length>1)mics=mics.filter(d=>d.deviceId!=='default')}
+  catch(e){mics=[]}
+  return mics;
+}
+function pickExternal(){return mics.find(d=>micKind(d.label)==='wire')||mics.find(d=>micKind(d.label)==='bt')||null}
+function resolveMic(){
+  if(S.micId==='auto'){const e=pickExternal();return e?e.deviceId:''}
+  return mics.some(d=>d.deviceId===S.micId)?S.micId:'';
+}
+async function switchMic(silent){
+  if(!stream)return;
+  if(rec&&rec.state==='recording'){toast('غيّر المايك بعد إيقاف التسجيل');return}
+  let ns;
+  try{ns=await navigator.mediaDevices.getUserMedia({audio:audioC()})}
+  catch(e){try{ns=await navigator.mediaDevices.getUserMedia({audio:audioC('')})}catch(e2){toast('تعذّر تشغيل هذا المايك');return}}
+  stream.getAudioTracks().forEach(t=>{t.onended=null;t.stop();stream.removeTrack(t)});
+  ns.getAudioTracks().forEach(t=>stream.addTrack(t));
+  watchTrack();initAudio();
+  await listMics();updateMicUI();
+  if(!silent)toast('المايك الآن: '+micTitle(mics.find(d=>d.deviceId===activeMicId)));
+}
+function watchTrack(){
+  const t=stream&&stream.getAudioTracks()[0];if(!t)return;
+  activeMicId=(t.getSettings&&t.getSettings().deviceId)||'';
+  t.onended=()=>{
+    if(rec&&rec.state==='recording')toast('انقطع المايك أثناء التسجيل! أوقف التسجيل وأعد المحاولة');
+    else setTimeout(()=>switchMic(false),300);
+  };
+}
+function updateMicUI(){
+  const t=stream&&stream.getAudioTracks()[0];
+  const label=t?t.label:'';
+  const d=mics.find(x=>x.deviceId===activeMicId)||{label};
+  const k=micKind(d.label);
+  $('#micName').textContent=(S.micId==='auto'?'تلقائي · ':'')+micTitle(d);
+  $('#micBtn').classList.toggle('ext',k!=='in');
+  $('#micNow').textContent=micTitle(d);
+  $('#nsT').checked=S.ns;
+  const box=$('#micList');box.textContent='';
+  const ico={auto:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/>',in:'<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',bt:'<path d="M7 7l10 10-5 4V3l5 4L7 17"/>',wire:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'};
+  const opts=[{id:'auto',name:'تلقائي',sub:'يختار المايك الخارجي إذا كان موصولاً',k:'auto'}].concat(mics.map(m=>({id:m.deviceId,name:micTitle(m),sub:KIND[micKind(m.label)]+(m.deviceId===activeMicId?' · يعمل الآن':''),k:micKind(m.label)})));
+  opts.forEach(o=>{
+    const b=document.createElement('button');b.className=(S.micId===o.id?'on':'');
+    b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ico[o.k]+'</svg>';
+    const tx=document.createElement('span');tx.className='t';const bb=document.createElement('b');bb.textContent=o.name;const sm=document.createElement('small');sm.textContent=o.sub;tx.append(bb,sm);b.append(tx);
+    b.onclick=async()=>{S.micId=o.id;save();updateMicUI();await switchMic(false)};
+    box.append(b);
+  });
+  if(mics.length<=1){const p=document.createElement('p');p.className='note';p.textContent='لا يوجد مايك خارجي موصول الآن. وصّل المايك (بلوتوث أو سلك) وسيظهر هنا تلقائياً.';box.append(p)}
+}
+$('#micBtn').onclick=async()=>{await listMics();updateMicUI();sheet('micSheet');requestAnimationFrame(()=>$('#meterBox').style.setProperty('--mw',$('#meterBox').offsetWidth+'px'))};
+$('#micDone').onclick=()=>sheet(null);
+$('#nsT').addEventListener('change',async e=>{S.ns=e.target.checked;save();await switchMic(true);toast(S.ns?'تنقية الصوت: تعمل':'تنقية الصوت: مطفأة (صوت خام)')});
+let devT;
+navigator.mediaDevices&&navigator.mediaDevices.addEventListener&&navigator.mediaDevices.addEventListener('devicechange',()=>{
+  clearTimeout(devT);devT=setTimeout(async()=>{
+    if(!stream)return;
+    const before=mics.map(m=>m.deviceId).join();
+    await listMics();
+    if(before===mics.map(m=>m.deviceId).join()){updateMicUI();return}
+    if(rec&&rec.state==='recording'){updateMicUI();return}
+    if(S.micId==='auto'){const want=resolveMic();if(want!==activeMicId)await switchMic(false);else updateMicUI()}
+    else if(!mics.some(m=>m.deviceId===S.micId)){toast('المايك المختار انفصل، رجعت للتلقائي');S.micId='auto';save();await switchMic(false)}
+    else updateMicUI();
+  },600);
+});
 $('#startBtn').onclick=async()=>{
   const er=$('#gateErr');er.hidden=true;
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){er.textContent='المتصفح لا يدعم الكاميرا هنا. افتح التطبيق من الرابط في Safari.';er.hidden=false;return}
