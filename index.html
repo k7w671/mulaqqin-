@@ -87,7 +87,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 @keyframes blink{50%{opacity:.2}}
 
 /* prompter */
-#prompter{position:absolute;left:0;right:0;top:calc(var(--st) + 62px);height:var(--ph,34%);margin-inline:auto;width:min(calc(100% - 20px),var(--pw,100%));border-radius:22px;background:rgba(8,9,13,var(--po,.55));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line);overflow:hidden;z-index:4;touch-action:none}
+#prompter{position:absolute;left:10px;top:calc(var(--st) + 62px);height:34%;width:calc(100% - 20px);border-radius:22px;background:rgba(8,9,13,var(--po,.55));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line);overflow:hidden;z-index:4;touch-action:none}
 #prompter .mask{position:absolute;inset:0;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 82%,transparent 100%)}
 #ptext{position:absolute;left:0;right:0;top:0;padding:0 20px;font-family:var(--font-display);font-weight:500;font-size:var(--fs,30px);line-height:1.55;text-align:center;white-space:pre-wrap;word-wrap:break-word;will-change:transform;color:var(--fg)}
 #ptext .pad{display:block}
@@ -105,6 +105,15 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .mic.on i b{background:#5be38a}
 .resize{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:64px;height:20px;display:grid;place-items:center;touch-action:none;cursor:ns-resize}
 .resize::after{content:"";width:40px;height:4px;border-radius:4px;background:rgba(255,255,255,.35)}
+.move{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:64px;height:26px;border-radius:999px;display:grid;place-items:center;touch-action:none;cursor:grab;background:rgba(255,255,255,.08);border:1px solid var(--line);z-index:2}
+.move svg{width:22px;height:14px;color:rgba(255,255,255,.7)}
+.move:active,.moving .move{background:rgba(255,193,99,.25);border-color:var(--amber);cursor:grabbing}
+.corner{position:absolute;right:0;bottom:0;width:34px;height:34px;touch-action:none;cursor:nwse-resize;z-index:2}
+.corner::after{content:"";position:absolute;right:8px;bottom:8px;width:12px;height:12px;border-right:3px solid rgba(255,255,255,.45);border-bottom:3px solid rgba(255,255,255,.45);border-bottom-right-radius:4px}
+.deck,.top,.deck .ctl,.deck .row,.deck .side{pointer-events:none}
+.deck button,.deck .filters,.top button,.top .glass{pointer-events:auto}
+#prompter.moving{z-index:6;border-color:var(--amber);box-shadow:0 0 0 3px rgba(255,193,99,.2)}
+.rec .move,.rec .corner,.rec .resize{opacity:0;pointer-events:none}
 
 /* bottom deck */
 .deck{position:absolute;left:0;right:0;bottom:0;padding:0 0 calc(var(--sb) + 18px);z-index:5;display:flex;flex-direction:column;gap:14px}
@@ -235,7 +244,9 @@ input[type=range]{width:100%;accent-color:var(--amber);height:28px}
     <div class="readline"></div>
     <div class="mic" id="mic" hidden><i><b id="micLvl"></b></i><span id="micLbl">صوتي</span></div>
     <div class="p-state" id="pstate">اضغط على النص للتشغيل</div>
-    <div class="resize" id="resize" aria-label="تغيير ارتفاع الملقّن"></div>
+    <div class="resize handle" id="resize" aria-label="تغيير ارتفاع الملقّن"></div>
+    <div class="move handle" id="moveH" aria-label="اسحب لتحريك خانة النص"><svg viewBox="0 0 22 14" fill="currentColor"><circle cx="4" cy="4" r="1.8"/><circle cx="11" cy="4" r="1.8"/><circle cx="18" cy="4" r="1.8"/><circle cx="4" cy="10" r="1.8"/><circle cx="11" cy="10" r="1.8"/><circle cx="18" cy="10" r="1.8"/></svg></div>
+    <div class="corner handle" id="cornerH" aria-label="اسحب لتغيير حجم خانة النص"></div>
   </div>
 
   <div id="count" hidden></div>
@@ -276,11 +287,12 @@ input[type=range]{width:100%;accent-color:var(--amber);height:28px}
       </div></div>
       <div class="set"><div class="hd"><label for="sp">سرعة التمرير</label><output id="spO"></output></div><input type="range" id="sp" min="1" max="15" step="1"></div>
       <div class="set"><div class="hd"><label for="fs">حجم الخط</label><output id="fsO"></output></div><input type="range" id="fs" min="18" max="64" step="1"></div>
-      <div class="set"><div class="hd"><label for="pw">عرض الملقّن</label><output id="pwO"></output></div><input type="range" id="pw" min="50" max="100" step="5"><small>عرض أضيق = عيناك تتحركان أقل، فتبدو كأنك تنظر للكاميرا.</small></div>
+      <div class="set"><div class="hd"><label for="pw">عرض الملقّن</label><output id="pwO"></output></div><input type="range" id="pw" min="40" max="100" step="1"><small>عرض أضيق = عيناك تتحركان أقل، فتبدو كأنك تنظر للكاميرا.</small></div>
       <div class="set"><div class="hd"><label for="po">تعتيم خلفية النص</label><output id="poO"></output></div><input type="range" id="po" min="0" max="90" step="5"></div>
       <div class="set"><div class="hd"><span>لغة النص (وضع «يتبع كلماتك»)</span></div><div class="seg" id="langSeg"><button data-v="ar-SA">العربية</button><button data-v="en-US">English</button></div></div>
       <label class="toggle">يبدأ النص مع التسجيل <input type="checkbox" class="sw" id="autoS"></label>
-      <label class="toggle" style="border:0">عكس النص (لزجاج الملقّن) <input type="checkbox" class="sw" id="flipT"></label>
+      <label class="toggle">عكس النص (لزجاج الملقّن) <input type="checkbox" class="sw" id="flipT"></label>
+      <div class="set" style="border:0"><div class="hd"><span>مكان خانة النص</span></div><small>اسحب النقاط أعلى الخانة لتحريكها لأي مكان، واسحب الزاوية السفلية لتكبيرها أو تصغيرها.</small><div class="btns" style="margin-top:6px"><button class="btn" id="boxReset">إرجاعها لمكانها الأصلي</button></div></div>
     </div>
     <div class="scroll" id="tabWrite">
       <input type="text" id="title" placeholder="عنوان النص (اختياري)">
@@ -373,7 +385,7 @@ const SAMPLE=`السلام عليكم، أهلاً بكم.
 
 بالتوفيق!`;
 
-const DEF={fs:30,sp:4,pw:100,po:55,cd:3,q:1080,autoS:true,flipT:false,mirror:true,grid:false,ph:34,facing:'user',mode:'voice',sens:6,lang:'ar-SA',filter:'soft',micId:'auto',ns:true,b:{smooth:45,white:25,bright:5,warm:5}};
+const DEF={fs:30,sp:4,pw:100,po:55,cd:3,q:1080,autoS:true,flipT:false,mirror:true,grid:false,ph:34,bx:null,by:null,facing:'user',mode:'voice',sens:6,lang:'ar-SA',filter:'soft',micId:'auto',ns:true,b:{smooth:45,white:25,bright:5,warm:5}};
 let S=Object.assign({},DEF,store.get('settings',{}));
 if(S.q>1080)S.q=1080;
 let script=store.get('script',SAMPLE),title=store.get('title','');
@@ -608,7 +620,7 @@ function setPlay(v){
 
 // drag / tap
 let drag=null;
-prompter.addEventListener('pointerdown',e=>{if(e.target.id==='resize')return;drag={y0:e.clientY,start:y,moved:false,was:playing};prompter.setPointerCapture(e.pointerId)});
+prompter.addEventListener('pointerdown',e=>{if(e.target.closest('.handle'))return;drag={y0:e.clientY,start:y,moved:false,was:playing};prompter.setPointerCapture(e.pointerId)});
 prompter.addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientY-drag.y0;if(Math.abs(d)>6){drag.moved=true;playing=false}if(drag.moved){y=drag.start-d;clamp();apply()}});
 prompter.addEventListener('pointerup',()=>{if(!drag)return;
   if(!drag.moved)setPlay(!drag.was);
@@ -618,10 +630,30 @@ prompter.addEventListener('pointerup',()=>{if(!drag)return;
     playing=drag.was;}
   drag=null});
 prompter.addEventListener('pointercancel',()=>{drag=null});
+/* ---- free placement of the text box ---- */
+function topDefault(){return document.querySelector('.top').getBoundingClientRect().bottom+10}
+function layoutBox(){
+  const W=app.clientWidth,H=app.clientHeight;
+  const w=Math.min(W-20,Math.max(160,W*S.pw/100)),h=Math.min(H-40,Math.max(110,H*S.ph/100));
+  let x=S.bx==null?(W-w)/2:S.bx*W, yy=S.by==null?topDefault():S.by*H;
+  x=Math.min(Math.max(0,x),W-w);yy=Math.min(Math.max(0,yy),H-h);
+  Object.assign(prompter.style,{left:x+'px',top:yy+'px',width:w+'px',height:h+'px'});
+}
 let rz=null;
-$('#resize').addEventListener('pointerdown',e=>{e.stopPropagation();rz={y0:e.clientY,h:S.ph};e.target.setPointerCapture(e.pointerId)});
-$('#resize').addEventListener('pointermove',e=>{if(!rz)return;S.ph=Math.min(70,Math.max(18,rz.h+(e.clientY-rz.y0)/app.clientHeight*100));applySettings()});
-$('#resize').addEventListener('pointerup',()=>{rz=null;save();measure()});
+function handle(id,onMove){
+  const el=$('#'+id);
+  el.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();
+    const r=prompter.getBoundingClientRect(),a=app.getBoundingClientRect();
+    rz={x0:e.clientX,y0:e.clientY,l:r.left-a.left,t:r.top-a.top,w:r.width,h:r.height};
+    prompter.classList.add('moving');el.setPointerCapture(e.pointerId)});
+  el.addEventListener('pointermove',e=>{if(!rz)return;onMove(e.clientX-rz.x0,e.clientY-rz.y0,app.clientWidth,app.clientHeight);layoutBox()});
+  const end=()=>{if(!rz)return;rz=null;prompter.classList.remove('moving');save();applySettings();measure();if(S.mode==='smart'&&cur)setCur(cur)};
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+}
+$('#boxReset').onclick=()=>{S.bx=S.by=null;S.pw=100;S.ph=34;save();applySettings();measure();toast('رجعت خانة النص لمكانها')};
+handle('moveH',(dx,dy,W,H)=>{S.bx=(rz.l+dx)/W;S.by=(rz.t+dy)/H});
+handle('resize',(dx,dy,W,H)=>{S.by=rz.t/H;S.ph=Math.min(85,Math.max(12,(rz.h+dy)/H*100))});
+handle('cornerH',(dx,dy,W,H)=>{S.bx=rz.l/W;S.by=rz.t/H;S.pw=Math.min(100,Math.max(40,(rz.w+dx)/W*100));S.ph=Math.min(85,Math.max(12,(rz.h+dy)/H*100))});
 
 function setSpeed(v){S.sp=Math.min(15,Math.max(1,v));save();applySettings()}
 $('#slower').onclick=()=>setSpeed(S.sp-1);
@@ -652,7 +684,7 @@ function openText(t){setPlay(false);$('#script').value=script;$('#title').value=
    ========================================================= */
 function applySettings(){
   const r=document.documentElement.style;
-  r.setProperty('--fs',S.fs+'px');r.setProperty('--pw',S.pw+'%');r.setProperty('--po',S.po/100);r.setProperty('--ph',S.ph+'%');
+  r.setProperty('--fs',S.fs+'px');r.setProperty('--po',S.po/100);layoutBox();
   $('#spd').textContent=S.sp;
   $('#fs').value=S.fs;$('#fsO').textContent=S.fs;
   $('#sp').value=S.sp;$('#spO').textContent=S.sp;
@@ -914,7 +946,7 @@ $('#dlBtn').onclick=download;
 $('#retake').onclick=()=>{$('#out').pause();sheet(null);y=0;clearMarks();apply()};
 $('#revClose').onclick=()=>{$('#out').pause();sheet(null)};
 
-window.addEventListener('resize',()=>{measure();if(S.mode==='smart'&&cur)setCur(cur)});
+window.addEventListener('resize',()=>{layoutBox();measure();if(S.mode==='smart'&&cur)setCur(cur)});
 document.addEventListener('keydown',e=>{if(openSheet)return;if(e.code==='Space'){e.preventDefault();setPlay(!playing)}if(e.key==='ArrowUp')setSpeed(S.sp+1);if(e.key==='ArrowDown')setSpeed(S.sp-1);if(e.key==='r'||e.key==='R')$('#recBtn').click()});
 document.fonts&&document.fonts.ready.then(measure);
 applySettings();renderText();renderFilters();syncBeauty();syncMode();
