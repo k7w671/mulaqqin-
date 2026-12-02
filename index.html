@@ -53,6 +53,18 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .tl{display:flex;gap:8px;align-items:center;min-width:0}
 .top .timer{margin-inline-start:auto}
 .top{justify-content:flex-start}
+.tool{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px;font-weight:500;color:#eceaf0;width:54px}
+.tool i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center}
+.tool svg{width:21px;height:21px}
+.tool.ext i{border-color:rgba(91,227,138,.6);color:#5be38a}
+.row{gap:12px}
+.side{gap:6px!important}
+.micchip{display:flex;align-items:center;gap:6px;height:34px;padding:0 12px 0 10px;border-radius:999px;font-size:12.5px;max-width:min(170px,44vw);color:#d9d6df}
+.micchip svg{width:15px;height:15px;flex:none}
+.micchip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.micchip.ext{border-color:rgba(91,227,138,.55)}
+.micchip.ext svg{color:#5be38a}
+.tabs{margin-bottom:12px}
 .micbtn{display:flex;align-items:center;gap:6px;height:42px;padding:0 12px 0 10px;border-radius:999px;font-size:13px;font-weight:500;max-width:min(150px,34vw)}
 .micbtn svg{width:18px;height:18px;flex:none}
 .micbtn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -213,12 +225,9 @@ input[type=range]{width:100%;accent-color:var(--amber);height:28px}
     <button class="icon-btn glass" id="setBtn" aria-label="الإعدادات">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
     </button>
-    <button class="micbtn glass" id="micBtn" aria-label="اختيار المايك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="micName" dir="auto">مايك الآيفون</span></button>
+    <div class="micchip glass" id="micChip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="micName" dir="auto">مايك الآيفون</span></div>
     </div>
     <div class="timer glass"><span class="dot"></span><span id="time">00:00</span></div>
-    <button class="icon-btn glass hide-rec" id="flipBtn" aria-label="تبديل الكاميرا">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-3l-2-3H9L7 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1z"/><path d="M9 13a3 3 0 0 1 5-2.2M15 13a3 3 0 0 1-5 2.2"/><path d="M14 9v2h-2M10 17v-2h2"/></svg>
-    </button>
   </div>
 
   <div id="prompter">
@@ -241,11 +250,13 @@ input[type=range]{width:100%;accent-color:var(--amber);height:28px}
     <div class="filters hide-rec" id="filters"></div>
     <div class="row inner">
       <div class="side start hide-rec">
-        <button class="pill glass" id="editBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>النص</button>
+        <button class="tool" id="micBtn"><i class="glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i>الصوت</button>
+        <button class="tool" id="editBtn"><i class="glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></svg></i>النص</button>
       </div>
       <button id="recBtn" aria-label="ابدأ التسجيل"><i></i></button>
       <div class="side end hide-rec">
-        <button class="pill glass" id="beautyBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>تجميل</button>
+        <button class="tool" id="flipBtn"><i class="glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-3l-2-3H9L7 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1z"/><path d="M9 13a3 3 0 0 1 5-2.2M15 13a3 3 0 0 1-5 2.2"/><path d="M14 9v2h-2M10 17v-2h2"/></svg></i>قلب</button>
+        <button class="tool" id="beautyBtn"><i class="glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></i>تجميل</button>
       </div>
     </div>
   </div>
@@ -254,8 +265,24 @@ input[type=range]{width:100%;accent-color:var(--amber);height:28px}
 
   <section class="sheet" id="editor" aria-label="محرر النص">
     <div class="grab"></div>
-    <h2>نص الملقّن <button id="editDone">تم</button></h2>
-    <div class="scroll">
+    <h2>النص <button id="editDone">تم</button></h2>
+    <div class="seg tabs" id="textTabs"><button data-t="write" class="on">كتابة النص</button><button data-t="style">الشكل والحركة</button></div>
+    <div class="scroll" id="tabStyle" hidden>
+      <div class="set" style="padding-top:4px"><div class="hd"><span>كيف يتحرك النص؟</span></div>
+      <div class="modes" id="modes">
+        <button data-m="voice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span><b>صوتي</b><small>يتحرك وأنت تتكلم ويقف لما تسكت. يعمل بثبات على الآيفون مع أي لغة.</small></span></button>
+        <button data-m="smart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/></svg><span><b>يتبع كلماتك<span class="tag">تجريبي</span></b><small>يسمع كلامك ويلوّن الكلمة التي وصلت لها. يحتاج إنترنت، وقد يتقطع أحياناً على الآيفون.</small></span></button>
+        <button data-m="manual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg><span><b>سرعة ثابتة</b><small>يمرّ النص بسرعة واحدة تتحكم فيها بزرّي + و −.</small></span></button>
+      </div></div>
+      <div class="set"><div class="hd"><label for="sp">سرعة التمرير</label><output id="spO"></output></div><input type="range" id="sp" min="1" max="15" step="1"></div>
+      <div class="set"><div class="hd"><label for="fs">حجم الخط</label><output id="fsO"></output></div><input type="range" id="fs" min="18" max="64" step="1"></div>
+      <div class="set"><div class="hd"><label for="pw">عرض الملقّن</label><output id="pwO"></output></div><input type="range" id="pw" min="50" max="100" step="5"><small>عرض أضيق = عيناك تتحركان أقل، فتبدو كأنك تنظر للكاميرا.</small></div>
+      <div class="set"><div class="hd"><label for="po">تعتيم خلفية النص</label><output id="poO"></output></div><input type="range" id="po" min="0" max="90" step="5"></div>
+      <div class="set"><div class="hd"><span>لغة النص (وضع «يتبع كلماتك»)</span></div><div class="seg" id="langSeg"><button data-v="ar-SA">العربية</button><button data-v="en-US">English</button></div></div>
+      <label class="toggle">يبدأ النص مع التسجيل <input type="checkbox" class="sw" id="autoS"></label>
+      <label class="toggle" style="border:0">عكس النص (لزجاج الملقّن) <input type="checkbox" class="sw" id="flipT"></label>
+    </div>
+    <div class="scroll" id="tabWrite">
       <input type="text" id="title" placeholder="عنوان النص (اختياري)">
       <textarea id="script" placeholder="اكتب أو الصق النص هنا…"></textarea>
       <div class="meta"><span id="words">0 كلمة</span><span id="dur">≈ 0:00 دقيقة قراءة</span></div>
@@ -279,41 +306,24 @@ input[type=range]{width:100%;accent-color:var(--amber);height:28px}
     </div>
   </section>
 
-  <section class="sheet" id="modeSheet" aria-label="طريقة تحريك النص">
+  <section class="sheet" id="micSheet" aria-label="الصوت">
     <div class="grab"></div>
-    <h2>كيف يتحرك النص؟ <button id="modeDone">تم</button></h2>
-    <div class="modes" id="modes">
-      <button data-m="voice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span><b>صوتي</b><small>يتحرك وأنت تتكلم ويقف لما تسكت. يعمل بثبات على الآيفون مع أي لغة.</small></span></button>
-      <button data-m="smart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/></svg><span><b>يتبع كلماتك<span class="tag">تجريبي</span></b><small>يسمع كلامك ويلوّن الكلمة التي وصلت لها. يحتاج إنترنت، وقد يتقطع أحياناً على الآيفون.</small></span></button>
-      <button data-m="manual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg><span><b>سرعة ثابتة</b><small>يمرّ النص بسرعة واحدة تتحكم فيها بزرّي + و −.</small></span></button>
-    </div>
-  </section>
-
-  <section class="sheet" id="micSheet" aria-label="المايك">
-    <div class="grab"></div>
-    <h2>المايك <button id="micDone">تم</button></h2>
+    <h2>الصوت <button id="micDone">تم</button></h2>
     <div class="scroll">
       <div class="set" style="border:0;padding-top:0"><div class="hd"><span>مستوى الصوت الآن</span><span id="micNow" style="color:var(--mute);font-size:13px"></span></div><div class="meter" id="meterBox"><b id="meter"></b></div><small>تكلّم لتجرّب. الأفضل أن يبقى المؤشر في الأخضر ولا يصل للأحمر.</small></div>
       <div class="miclist" id="micList"></div>
       <label class="toggle" style="margin-top:8px">تنقية الصوت من الضجيج <input type="checkbox" class="sw" id="nsT"></label>
+      <div class="set"><div class="hd"><label for="sens">حساسية المايك لتحريك النص</label><output id="sensO"></output></div><input type="range" id="sens" min="1" max="10" step="1"><small>إذا كان النص يتحرك من الضجيج حولك، قلّل الحساسية. إذا لم يتحرك وأنت تتكلم، ارفعها.</small></div>
       <p class="note">• «تلقائي» يختار المايك الخارجي فور توصيله، ويرجع لمايك الآيفون إذا فصلته.<br>• المايكات الاحترافية (DJI، Rode، Hollyland…) اطفئ معها «تنقية الصوت» للحصول على صوت أنقى وأقوى.<br>• سماعات البلوتوث مثل AirPods تسجّل بجودة أقل من المايك السلكي، وهذا من نظام الآيفون نفسه.</p>
     </div>
   </section>
 
   <section class="sheet" id="settings" aria-label="الإعدادات">
     <div class="grab"></div>
-    <h2>الإعدادات <button id="setDone">تم</button></h2>
+    <h2>إعدادات التصوير <button id="setDone">تم</button></h2>
     <div class="scroll">
-      <div class="set"><div class="hd"><label for="fs">حجم الخط</label><output id="fsO"></output></div><input type="range" id="fs" min="18" max="64" step="1"></div>
-      <div class="set"><div class="hd"><label for="sp">سرعة التمرير</label><output id="spO"></output></div><input type="range" id="sp" min="1" max="15" step="1"></div>
-      <div class="set"><div class="hd"><label for="sens">حساسية المايك (الوضع الصوتي)</label><output id="sensO"></output></div><input type="range" id="sens" min="1" max="10" step="1"><small>إذا كان النص يتحرك من الضجيج حولك، قلّل الحساسية.</small></div>
-      <div class="set"><div class="hd"><span>لغة النص (وضع «يتبع كلماتك»)</span></div><div class="seg" id="langSeg"><button data-v="ar-SA">العربية</button><button data-v="en-US">English</button></div></div>
-      <div class="set"><div class="hd"><label for="pw">عرض الملقّن</label><output id="pwO"></output></div><input type="range" id="pw" min="50" max="100" step="5"><small>عرض أضيق = عيناك تتحركان أقل، فتبدو كأنك تنظر للكاميرا.</small></div>
-      <div class="set"><div class="hd"><label for="po">تعتيم خلفية النص</label><output id="poO"></output></div><input type="range" id="po" min="0" max="90" step="5"></div>
       <div class="set"><div class="hd"><span>عدّ تنازلي قبل التسجيل</span></div><div class="seg" id="cdSeg"><button data-v="0">بدون</button><button data-v="3">3 ث</button><button data-v="5">5 ث</button></div></div>
       <div class="set"><div class="hd"><span>جودة الفيديو</span></div><div class="seg" id="qSeg"><button data-v="720">720p</button><button data-v="1080">1080p</button></div></div>
-      <label class="toggle">يبدأ النص مع التسجيل <input type="checkbox" class="sw" id="autoS"></label>
-      <label class="toggle">عكس النص (لزجاج الملقّن) <input type="checkbox" class="sw" id="flipT"></label>
       <label class="toggle">عرض المعاينة كالمرآة <input type="checkbox" class="sw" id="mirror"></label>
       <label class="toggle">شبكة التكوين <input type="checkbox" class="sw" id="gridT"></label>
     </div>
@@ -628,9 +638,14 @@ function syncMode(){
   document.querySelector('.ctl .chip').hidden=S.mode==='smart';
   if(S.mode!=='smart'){stopRecog();clearMarks()}
 }
-$('#modeBtn').onclick=()=>{setPlay(false);sheet('modeSheet')};
+$('#modeBtn').onclick=()=>openText('style');
 $('#modes').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;save();syncMode();setPlay(false)};
-$('#modeDone').onclick=()=>sheet(null);
+function textTab(t){
+  document.querySelectorAll('#textTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  $('#tabWrite').hidden=t!=='write';$('#tabStyle').hidden=t!=='style';
+}
+$('#textTabs').onclick=e=>{const b=e.target.closest('button');if(b)textTab(b.dataset.t)};
+function openText(t){setPlay(false);$('#script').value=script;$('#title').value=title;countWords();renderSaved();textTab(t);sheet('editor')}
 
 /* =========================================================
    SETTINGS & SHEETS
@@ -671,7 +686,7 @@ $('#setBtn').onclick=()=>{setPlay(false);sheet('settings')};
 $('#setDone').onclick=()=>sheet(null);
 $('#beautyBtn').onclick=()=>{syncBeauty();sheet('beauty')};
 $('#beautyDone').onclick=()=>sheet(null);
-$('#editBtn').onclick=()=>{setPlay(false);$('#script').value=script;$('#title').value=title;countWords();renderSaved();sheet('editor')};
+$('#editBtn').onclick=()=>openText('write');
 function commitScript(){script=$('#script').value;title=$('#title').value;store.set('script',script);store.set('title',title);y=0;renderText()}
 $('#editDone').onclick=()=>{commitScript();sheet(null)};
 function countWords(){
@@ -785,7 +800,7 @@ function updateMicUI(){
   const d=mics.find(x=>x.deviceId===activeMicId)||{label};
   const k=micKind(d.label);
   $('#micName').textContent=(S.micId==='auto'?'تلقائي · ':'')+micTitle(d);
-  $('#micBtn').classList.toggle('ext',k!=='in');
+  $('#micBtn').classList.toggle('ext',k!=='in');$('#micChip').classList.toggle('ext',k!=='in');
   $('#micNow').textContent=micTitle(d);
   $('#nsT').checked=S.ns;
   const box=$('#micList');box.textContent='';
@@ -802,6 +817,7 @@ function updateMicUI(){
 }
 $('#micBtn').onclick=async()=>{await listMics();updateMicUI();sheet('micSheet');requestAnimationFrame(()=>$('#meterBox').style.setProperty('--mw',$('#meterBox').offsetWidth+'px'))};
 $('#micDone').onclick=()=>sheet(null);
+$('#micChip').onclick=()=>$('#micBtn').click();
 $('#nsT').addEventListener('change',async e=>{S.ns=e.target.checked;save();await switchMic(true);toast(S.ns?'تنقية الصوت: تعمل':'تنقية الصوت: مطفأة (صوت خام)')});
 let devT;
 navigator.mediaDevices&&navigator.mediaDevices.addEventListener&&navigator.mediaDevices.addEventListener('devicechange',()=>{
