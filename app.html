@@ -1080,10 +1080,14 @@ async function startCam(){
     {video:{facingMode:S.facing},audio:audioC()},
     {video:{facingMode:S.facing},audio:true},
     {video:true,audio:true},
+    // computers without a microphone: open the camera alone
+    {video:{facingMode:S.facing,width:{ideal:w},height:{ideal:h}},audio:false},
+    {video:true,audio:false},
   ];
   let err;
-  for(const c of tries){try{stream=await navigator.mediaDevices.getUserMedia(c);break}catch(e){err=e}}
+  for(const c of tries){try{stream=await navigator.mediaDevices.getUserMedia(c);break}catch(e){err=e;if(e&&(e.name==='NotAllowedError'||e.name==='SecurityError'))break}}
   if(!stream)throw err;
+  if(!stream.getAudioTracks().length)setTimeout(()=>toast('لا يوجد مايك: سيُسجَّل الفيديو بدون صوت. وصّل مايك أو سماعة ثم أعد فتح الصفحة.'),600);
   cam.srcObject=stream;await cam.play().catch(()=>{});
   watchTrack();initAudio();
   applySettings();
@@ -1191,7 +1195,14 @@ $('#startBtn').onclick=async()=>{
     view.hidden=!glOK;
     if(!glOK)toast('الفلاتر غير مدعومة على هذا الجهاز');
     $('#gate').hidden=true;measure();wake();
-  }catch(e){er.textContent=(e&&e.name==='NotAllowedError')?'تم رفض إذن الكاميرا أو المايك. من الإعدادات ← Safari ← الكاميرا والميكروفون، اختر «السماح» ثم أعد المحاولة.':'تعذّر فتح الكاميرا: '+(e&&e.message||e);er.hidden=false}
+  }catch(e){
+    const n=e&&e.name, pc=!/iPhone|iPad|Android/i.test(navigator.userAgent);
+    er.textContent=
+      n==='NotAllowedError'?(pc?'تم رفض إذن الكاميرا. اضغط على رمز القفل بجانب الرابط في الأعلى، واختر «السماح» للكاميرا والميكروفون، ثم حدّث الصفحة.':'تم رفض إذن الكاميرا أو المايك. من الإعدادات ← Safari ← الكاميرا والميكروفون، اختر «السماح» ثم أعد المحاولة.'):
+      n==='NotFoundError'||n==='OverconstrainedError'?'لم يتم العثور على كاميرا في هذا الجهاز. تأكد أن الكاميرا موصولة ومفعّلة'+(pc?'، ومن إعدادات ويندوز ← الخصوصية ← الكاميرا، فعّل «السماح للتطبيقات بالوصول للكاميرا».':'.'):
+      n==='NotReadableError'||n==='AbortError'?'الكاميرا مشغولة في برنامج آخر (مثل Zoom أو Teams أو تطبيق الكاميرا). أغلقه ثم أعد المحاولة.':
+      'تعذّر فتح الكاميرا: '+(e&&e.message||e);
+    er.hidden=false}
 };
 $('#flipBtn').onclick=async()=>{S.facing=S.facing==='user'?'environment':'user';save();try{await startCam()}catch(e){toast('لا توجد كاميرا أخرى')}};
 let lock=null;
